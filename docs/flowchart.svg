@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1030" width="720" height="1030" role="img" aria-label="채점을 요청하면 스킬을 호출해 문제 원문을 확인하고, 문항마다 판정한 뒤 문항이 많으면 JSON을 render.py에 넘겨 HTML 파일로 저장하고, 복습 우선순위를 보여 주는 흐름">
+<defs>
+  <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c8aa6e"/></marker>
+  <marker id="ac" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0ac8b9"/></marker>
+  <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e84057"/></marker>
+  <linearGradient id="gh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0e6d2"/><stop offset="1" stop-color="#c8aa6e"/></linearGradient>
+  <linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f2236"/><stop offset="1" stop-color="#0a1428"/></linearGradient>
+</defs>
+<rect width="720" height="1030" rx="10" fill="#0a1428"/>
+<rect x="1" y="1" width="718" height="1028" rx="10" fill="none" stroke="#463714" stroke-width="2"/>
+
+<g font-family="Noto Sans KR, Malgun Gothic, sans-serif" text-anchor="middle">
+
+<!-- 줄기 화살표 -->
+<g stroke="#c8aa6e" stroke-width="2" fill="none" marker-end="url(#ag)">
+  <path d="M330 68V96"/>
+  <path d="M330 154V182"/>
+  <path d="M330 276V304"/>
+  <path d="M330 362V390"/>
+  <path d="M330 448V476"/>
+  <path d="M330 570V598"/>
+  <path d="M330 656V684"/>
+  <path d="M330 742V770"/>
+  <path d="M330 828V856"/>
+  <path d="M330 914V942"/>
+</g>
+
+<!-- 시작 (사람) -->
+<rect x="180" y="20" width="300" height="48" rx="24" fill="url(#gh)" stroke="#f0e6d2" stroke-width="2"/>
+<text x="330" y="50" fill="#010a13" font-size="16" font-weight="700">퀴즈 답을 보내며 "채점해줘"</text>
+
+<!-- 스킬 호출 -->
+<rect x="180" y="98" width="300" height="56" rx="6" fill="url(#gb)" stroke="#0ac8b9" stroke-width="2"/>
+<text x="330" y="122" fill="#f0e6d2" font-size="15" font-weight="700">스킬 호출</text>
+<text x="330" y="142" fill="#a09b8c" font-size="12">description을 보고 SKILL.md를 꺼냄</text>
+
+<!-- 원문 있나 -->
+<path d="M330 184L480 230L330 276L180 230Z" fill="#0a1428" stroke="#c8aa6e" stroke-width="2"/>
+<text x="330" y="226" fill="#f0e6d2" font-size="14" font-weight="700">문제 원문이</text>
+<text x="330" y="245" fill="#f0e6d2" font-size="14" font-weight="700">대화에 있나?</text>
+<path d="M180 230H128" stroke="#e84057" stroke-width="2" fill="none" marker-end="url(#ar)"/>
+<text x="154" y="222" fill="#e84057" font-size="11">아니오</text>
+<text x="344" y="296" fill="#a09b8c" font-size="12" text-anchor="start">예</text>
+<rect x="14" y="206" width="112" height="48" rx="6" fill="#2a0d14" stroke="#e84057" stroke-width="2"/>
+<text x="70" y="228" fill="#f0e6d2" font-size="13" font-weight="700">문제부터 요청</text>
+<text x="70" y="245" fill="#e84057" font-size="11">정답 지어내지 않음</text>
+
+<!-- 판정 -->
+<rect x="180" y="306" width="300" height="56" rx="6" fill="url(#gb)" stroke="#0ac8b9" stroke-width="2"/>
+<text x="330" y="330" fill="#f0e6d2" font-size="15" font-weight="700">문항마다 판정</text>
+<text x="330" y="350" fill="#a09b8c" font-size="12">○ 맞음 · △ 일부만 · ✕ 틀림·모름</text>
+
+<!-- 정답 칸 -->
+<rect x="180" y="392" width="300" height="56" rx="6" fill="url(#gb)" stroke="#0ac8b9" stroke-width="2"/>
+<text x="330" y="416" fill="#f0e6d2" font-size="15" font-weight="700">정답 칸 · 점수 요약</text>
+<text x="330" y="436" fill="#a09b8c" font-size="12">근거는 강의 노트, 없으면 일반 지식 기준</text>
+
+<!-- 표 파일? -->
+<path d="M330 478L480 524L330 570L180 524Z" fill="#0a1428" stroke="#c8aa6e" stroke-width="2"/>
+<text x="330" y="520" fill="#f0e6d2" font-size="14" font-weight="700">6문항 초과이거나</text>
+<text x="330" y="539" fill="#f0e6d2" font-size="14" font-weight="700">표로 보고 싶다?</text>
+<path d="M480 524H556" stroke="#c8aa6e" stroke-width="2" fill="none" marker-end="url(#ag)"/>
+<text x="518" y="516" fill="#a09b8c" font-size="12">아니오</text>
+<text x="344" y="590" fill="#a09b8c" font-size="12" text-anchor="start">예</text>
+<rect x="558" y="494" width="152" height="60" rx="6" fill="url(#gb)" stroke="#0ac8b9" stroke-width="2"/>
+<text x="634" y="520" fill="#f0e6d2" font-size="14" font-weight="700">채팅 표로 답함</text>
+<text x="634" y="540" fill="#a09b8c" font-size="12">문제·내 답·정답·판정</text>
+<path d="M634 554V886H484" stroke="#c8aa6e" stroke-width="2" fill="none" marker-end="url(#ag)"/>
+
+<!-- JSON -->
+<rect x="180" y="600" width="300" height="56" rx="6" fill="url(#gb)" stroke="#0ac8b9" stroke-width="2"/>
+<text x="330" y="624" fill="#f0e6d2" font-size="15" font-weight="700">채점 내용만 JSON으로</text>
+<text x="330" y="644" fill="#a09b8c" font-size="12">HTML은 AI가 직접 쓰지 않음</text>
+
+<!-- render.py -->
+<rect x="180" y="686" width="300" height="56" rx="6" fill="url(#gb)" stroke="#c8aa6e" stroke-width="2"/>
+<text x="330" y="710" fill="#f0e6d2" font-size="15" font-weight="700">render.py</text>
+<text x="330" y="730" fill="#a09b8c" font-size="12">○△✕를 세어 점수 · HTML 한 파일</text>
+
+<!-- 저장 -->
+<rect x="180" y="772" width="300" height="56" rx="6" fill="#06262a" stroke="#0ac8b9" stroke-width="2"/>
+<text x="330" y="796" fill="#f0e6d2" font-size="15" font-weight="700">해당 장 훈련과정/에 저장</text>
+<text x="330" y="816" fill="#0ac8b9" font-size="12">같은 이름이면 -2, -3 (덮어쓰지 않음)</text>
+
+<!-- 복습 우선순위 -->
+<rect x="180" y="858" width="300" height="56" rx="6" fill="url(#gb)" stroke="#0ac8b9" stroke-width="2"/>
+<text x="330" y="882" fill="#f0e6d2" font-size="15" font-weight="700">복습 우선순위</text>
+<text x="330" y="902" fill="#a09b8c" font-size="12">△·✕만 최대 5개 · 비유와 그 한계</text>
+
+<!-- 다음 행동 (사람) -->
+<rect x="180" y="944" width="300" height="56" rx="8" fill="url(#gh)" stroke="#f0e6d2" stroke-width="2"/>
+<text x="330" y="968" fill="#010a13" font-size="15" font-weight="700">다음 행동 고르기</text>
+<text x="330" y="988" fill="#3a2f14" font-size="12">틀린 것만 다시 · 다음으로 · 이의</text>
+<path d="M180 972H70V334H176" stroke="#c8aa6e" stroke-width="2" fill="none" stroke-dasharray="6 5" marker-end="url(#ag)"/>
+<text x="78" y="640" fill="#c8aa6e" font-size="12" text-anchor="start">이의를 달면</text>
+<text x="78" y="657" fill="#c8aa6e" font-size="12" text-anchor="start">원문 다시 읽고</text>
+<text x="78" y="674" fill="#c8aa6e" font-size="12" text-anchor="start">재채점</text>
+</g>
+</svg>
